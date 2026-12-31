@@ -1,0 +1,291 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Friendship Verification | 2027</title>
+
+<style>
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+  font-family: Arial, sans-serif;
+  background: radial-gradient(circle at top,#44204e,#100d18 75%);
+  color: white;
+}
+
+.card {
+  width: 100%;
+  max-width: 430px;
+  min-height: 450px;
+  padding: 35px 25px;
+  background: #20172a;
+  border: 1px solid #765080;
+  border-radius: 24px;
+  text-align: center;
+  box-shadow: 0 15px 60px #0008;
+  animation: appear .5s ease;
+}
+
+@keyframes appear {
+  from { opacity: 0; transform: translateY(15px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.emoji { font-size: 60px; }
+
+h1 {
+  color: #f0c7ff;
+  font-size: 29px;
+  line-height: 1.2;
+}
+
+p {
+  color: #d0c4d8;
+  font-size: 16px;
+  line-height: 1.7;
+}
+
+button {
+  width: 100%;
+  padding: 16px;
+  margin-top: 12px;
+  border: none;
+  border-radius: 11px;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: .2s;
+}
+
+button:hover { transform: scale(1.03); }
+
+.yes {
+  background: #a64bcb;
+  color: white;
+}
+
+.no {
+  background: #3b3047;
+  color: white;
+  border: 1px solid #776581;
+}
+
+.tag {
+  color: #b99acb;
+  font-size: 11px;
+  letter-spacing: 3px;
+  margin-bottom: 20px;
+}
+
+.footer {
+  color: #9985a7;
+  font-size: 11px;
+  margin-top: 25px;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="card" id="card">
+
+<div class="tag">A VERY IMPORTANT INVESTIGATION</div>
+
+<div class="emoji">🚫</div>
+
+<h1>DON'T CLICK!</h1>
+
+<p>
+Wait! Before entering, you must understand
+that this website is absolutely unnecessary.
+😂
+</p>
+
+<button class="yes" onclick="next(0)">
+OKAY, LET'S ENTER
+</button>
+
+<div class="footer">POWERED BY CURIOSITY</div>
+
+</div>
+
+<script>
+
+let stage = 0;
+
+const questions = [
+
+{
+tag: "QUESTION 01",
+emoji: "🤔",
+title: "A SIMPLE QUESTION...",
+message: "Do you think you can become a special friend of Durga Prasad?",
+yes: "YES, OF COURSE!",
+no: "NO, I DON'T THINK SO."
+},
+
+{
+tag: "QUESTION 02",
+emoji: "👀",
+title: "WAIT A MINUTE!",
+message: "You really think you are special enough to be his friend? Are you absolutely sure?",
+yes: "YES, I'M SURE!",
+no: "NOW I'M CONFUSED."
+},
+
+{
+tag: "QUESTION 03",
+emoji: "😂",
+title: "ONE MORE THING...",
+message: "Do you know that Durga Prasad sometimes gives unnecessary GYAAN even when nobody asks?",
+yes: "YES, I KNOW!",
+no: "WHAT?! REALLY?"
+},
+
+{
+tag: "QUESTION 04",
+emoji: "🧐",
+title: "FINAL CONFIRMATION",
+message: "Despite all his drama, random questions and unlimited plans, would you still call him a good friend?",
+yes: "ABSOLUTELY YES!",
+no: "I NEED TO THINK."
+},
+
+{
+tag: "LAST QUESTION",
+emoji: "❤️",
+title: "BE HONEST NOW...",
+message: "Can we officially count you as one of Durga Prasad's special friends?",
+yes: "YES, COUNT ME IN!",
+no: "STILL NOT SURE!"
+}
+
+];
+
+function render(html) {
+const card = document.getElementById("card");
+card.innerHTML = html;
+card.style.animation = "none";
+void card.offsetWidth;
+card.style.animation = "appear .5s ease";
+}
+
+function next(index) {
+stage = index;
+showQuestion();
+}
+
+function showQuestion() {
+
+const q = questions[stage];
+
+render(`
+<div class="tag">${q.tag}</div>
+<div class="emoji">${q.emoji}</div>
+<h1>${q.title}</h1>
+<p>${q.message}</p>
+
+<button class="yes" onclick="yesClick()">
+${q.yes}
+</button>
+
+<button class="no" onclick="noClick()">
+${q.no}
+</button>
+
+<div class="footer">
+FRIENDSHIP VERIFICATION IN PROGRESS...
+</div>
+`);
+
+}
+
+function yesClick() {
+
+if(stage < questions.length - 1) {
+stage++;
+showQuestion();
+} else {
+finalScreen();
+}
+
+}
+
+function noClick() {
+
+const messages = [
+"Really? 😂 Maybe you should give it another thought!",
+"Come on! Don't be so serious. Give it another try!",
+"Interesting answer! But we're not giving up on you yet. 😂",
+"Friendship is not an exam! But one more chance?",
+"Okay, we respect your answer. But are you absolutely sure?"
+];
+
+render(`
+<div class="emoji">😂</div>
+<h1>WAIT! WAIT! WAIT!</h1>
+<p>${messages[stage]}</p>
+<button class="yes" onclick="showQuestion()">
+OKAY, LET ME TRY AGAIN
+</button>
+<button class="no" onclick="finalScreen()">
+I WANT TO END THIS SURVEY
+</button>
+`);
+
+}
+
+function finalScreen() {
+
+render(`
+<div class="tag">INVESTIGATION COMPLETED</div>
+<div class="emoji">🎉</div>
+<h1>CONGRATULATIONS!</h1>
+
+<p>
+After asking so many unnecessary questions,
+we have finally reached a conclusion...
+</p>
+
+<h1 style="color:#ffdb83">
+YOU ARE A SPECIAL FRIEND! ❤️
+</h1>
+
+<p>
+Thank you for your patience,
+your understanding and for making it
+to the end of this little experiment.
+</p>
+
+<h1>HAPPY NEW YEAR 2027! ✨</h1>
+
+<p>
+May your year be filled with happiness,
+success, laughter and beautiful memories.
+</p>
+
+<p style="color:#ffdb83;font-weight:bold">
+With best wishes,<br>
+Durga Prasad ❤️
+</p>
+
+<div class="footer">
+FRIENDSHIP STATUS: OFFICIALLY SPECIAL
+</div>
+`);
+
+}
+
+</script>
+
+</body>
+</html>
